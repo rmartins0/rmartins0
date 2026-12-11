@@ -25,7 +25,7 @@
   <img alt="AI-first: 2.8k+ AI-assisted commits, by assistant: Claude 47%, GitHub Copilot 32%, Codex 21%. 490+ Claude Code sessions, 430+ Codex threads. Tools: Claude Code, Claude, Codex, ChatGPT, GitHub Copilot, Copilot CLI, Microsoft Copilot, Google Gemini, Cursor, Windsurf, MCP servers, custom agents and skills." src="assets/ai-light.svg?v=10" width="100%">
 </picture>
 
-Agents write a lot of my first drafts: code, tests, investigations, docs. I write the plan, the guardrails (custom skills, review agents, MCP connections to the tools I use) and the final review. Their output gets the same treatment as anyone's PR: small, tested, and read line by line before it merges.
+AI-first isn't a tool I reach for. It's how I work, across every workflow: coding, code review, debugging, incident triage, docs, tickets, even my inbox. I build the system the agents run in (custom skills, review agents, MCP connections, automated loops), and I spend my own time where judgment matters most: architecture, trade-offs and the final call.
 
 ## Toolbox
 

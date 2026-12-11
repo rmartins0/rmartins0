@@ -50,6 +50,13 @@ Plus iTerm2 and tmux, the `gh` and `kubectl` CLIs, Helm, Insomnia, Beekeeper Stu
   <img alt="Share of commits by hour of day: rises from 08:00, peaks at 10:00, tapers after 18:00. 97% on weekdays." src="assets/clock-light.svg?v=10" width="100%">
 </picture>
 
+## Side quest
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/battle-dark.svg?v=10">
+  <img alt="A self-playing JRPG-style battle: Renan and AI allies Claude, Codex and Copilot defeat Flaky Test, Merge Conflict and Legacy Monolith with a SHIP IT! limit break, then celebrate a victory." src="assets/battle-light.svg?v=10" width="100%">
+</picture>
+
 ## `~/.config/me.yaml`
 
 ```yaml

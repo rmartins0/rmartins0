@@ -242,6 +242,13 @@ def clock(t):
     return "\n".join(out)
 
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from battle import battle  # noqa: E402
+
+for theme in THEMES:
+    (OUT / f"battle-{theme}.svg").write_text(battle(), encoding="utf-8")
+
 for name, fn in [("hero", hero), ("stats", stats), ("ai", ai), ("clock", clock)]:
     for theme, colors in THEMES.items():
         (OUT / f"{name}-{theme}.svg").write_text(fn(colors), encoding="utf-8")

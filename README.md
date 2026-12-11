@@ -1,13 +1,13 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=3">
-  <img alt="Terminal: whoami → Renan Martins, software engineer" src="assets/hero-light.svg?v=3" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=4">
+  <img alt="Terminal: whoami → Renan Martins, software engineer" src="assets/hero-light.svg?v=4" width="100%">
 </picture>
 
-I'm an AI-first, full-stack software engineer: TypeScript APIs and React front ends most days, with Go, .NET, containers and cloud infrastructure mixed in. I work with a team of AI agents beside me, and I still own every line they write. Most of my work happens in private repositories, so the public side of me is mostly what I give back upstream.
+I'm an AI-first, polyglot full-stack software engineer. TypeScript and React are home base, but I go wherever the problem is: since 2025 my commits have touched 15+ languages, from Go, Python, C# and Java to PHP, SQL, shell and PowerShell scripts, HTML and CSS, plus containers and cloud infrastructure. I work with a team of AI agents beside me, and I still own every line they write. Most of my work happens in private repositories, so the public side of me is mostly what I give back upstream.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=3">
-  <img alt="Day job since 2025: 16k+ commits, 3.9k+ PRs merged, 5k+ PRs reviewed, 440+ tickets closed. Open source: 13 upstream issues closed across 11 projects, 2 minimal repros, 2 upstream PRs open" src="assets/stats-light.svg?v=3" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=4">
+  <img alt="Day job since 2025: 16k+ commits, 3.9k+ PRs merged, 5k+ PRs reviewed, 440+ tickets closed. Open source: 13 upstream issues closed across 11 projects, 2 minimal repros, 2 upstream PRs open" src="assets/stats-light.svg?v=4" width="100%">
 </picture>
 
 ## What I like doing
@@ -21,8 +21,8 @@ I'm an AI-first, full-stack software engineer: TypeScript APIs and React front e
 ## AI-first
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/ai-dark.svg?v=3">
-  <img alt="Share of my commits with an AI co-author grew from 0% in 2025 to 52% in Q4 2026. 2.8k+ AI-assisted commits, 490+ Claude Code sessions, 430+ Codex threads. Tools: Claude Code, Claude, Codex, ChatGPT, GitHub Copilot, Copilot CLI, Microsoft Copilot, Google Gemini, Cursor, Windsurf, MCP servers, custom agents and skills." src="assets/ai-light.svg?v=3" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ai-dark.svg?v=4">
+  <img alt="Share of my commits with an AI co-author grew from 0% in 2025 to 52% in Q4 2026. 2.8k+ AI-assisted commits, 490+ Claude Code sessions, 430+ Codex threads. Tools: Claude Code, Claude, Codex, ChatGPT, GitHub Copilot, Copilot CLI, Microsoft Copilot, Google Gemini, Cursor, Windsurf, MCP servers, custom agents and skills." src="assets/ai-light.svg?v=4" width="100%">
 </picture>
 
 Agents write a lot of my first drafts: code, tests, investigations, docs. I write the plan, the guardrails (custom skills, review agents, MCP connections to the tools I use) and the final review. Their output gets the same treatment as anyone's PR: small, tested, and read line by line before it merges.
@@ -31,11 +31,11 @@ Agents write a lot of my first drafts: code, tests, investigations, docs. I writ
 
 **Languages and frameworks**
 
-<img src="https://skillicons.dev/icons?i=ts,js,nodejs,react,nextjs,go,python,cs,dotnet,bash,powershell&perline=11" alt="TypeScript, JavaScript, Node.js, React, Next.js, Go, Python, C#, .NET, Bash, PowerShell">
+<img src="https://skillicons.dev/icons?i=ts,js,nodejs,react,nextjs,vue,html,css,sass,go,python,cs,dotnet,java,php,swift,bash,powershell&perline=9" alt="TypeScript, JavaScript, Node.js, React, Next.js, Vue, HTML, CSS, Sass, Go, Python, C#, .NET, Java, PHP, Swift, Bash, PowerShell">
 
 **Data, infrastructure and delivery**
 
-<img src="https://skillicons.dev/icons?i=postgres,mysql,redis,kafka,docker,kubernetes,nginx,ansible,githubactions,aws,azure,linux&perline=12" alt="PostgreSQL, MySQL, Redis, Kafka, Docker, Kubernetes, NGINX, Ansible, GitHub Actions, AWS, Azure, Linux">
+<img src="https://skillicons.dev/icons?i=postgres,mysql,redis,prisma,kafka,docker,kubernetes,nginx,ansible,githubactions,aws,azure,linux&perline=13" alt="PostgreSQL, MySQL, Redis, Prisma, Kafka, Docker, Kubernetes, NGINX, Ansible, GitHub Actions, AWS, Azure, Linux">
 
 **Daily drivers**
 
@@ -46,8 +46,8 @@ Plus iTerm2 and tmux, the `gh` and `kubectl` CLIs, Helm, Insomnia, Beekeeper Stu
 ## When I commit
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/clock-dark.svg?v=3">
-  <img alt="Share of commits by hour of day: rises from 08:00, peaks at 10:00, tapers after 18:00. 97% on weekdays." src="assets/clock-light.svg?v=3" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/clock-dark.svg?v=4">
+  <img alt="Share of commits by hour of day: rises from 08:00, peaks at 10:00, tapers after 18:00. 97% on weekdays." src="assets/clock-light.svg?v=4" width="100%">
 </picture>
 
 ## `~/.config/me.yaml`

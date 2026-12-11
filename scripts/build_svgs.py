@@ -103,7 +103,7 @@ def hero(t):
         ("$ ", "whoami", "accent"),
         ("", "Renan Martins · software engineer", "text"),
         ("$ ", "cat now.txt", "accent"),
-        ("", "AI-first full-stack engineer: TypeScript, Go, cloud, and a few agents", "text"),
+        ("", "AI-first polyglot engineer: if it compiles (or interprets), I ship it", "text"),
         ("$ ", "gh search issues --author=@me --state=closed | wc -l", "accent"),
         ("", "13   # upstream bugs reported, all closed", "green"),
     ]

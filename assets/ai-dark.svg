@@ -1,45 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" role="img" aria-label="AI-first: share of commits with an AI co-author grew from 0% in 2025 to 52% in Q4 2026. Tools: Claude Code, Claude, Codex, ChatGPT, GitHub Copilot, Copilot CLI, Microsoft Copilot, Google Gemini, Cursor, Windsurf, MCP servers, custom agents + skills">
-<style>text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}.b{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:grow .9s cubic-bezier(.2,.8,.2,1) forwards}@keyframes grow{to{transform:scaleY(1)}}.f{opacity:0;animation:fade .4s forwards}@keyframes fade{to{opacity:1}}</style>
-<rect x="1" y="1" width="858" height="328" rx="12" fill="#161b22" stroke="#30363d"/>
-<text x="24" y="30" font-size="14" font-weight="700" fill="#e6edf3">AI-first, measured</text>
-<text x="24" y="50" font-size="12" fill="#8b949e">share of my commits with an AI co-author, by quarter</text>
-<rect class="b" style="animation-delay:0.00s" x="34" y="229.0" width="34" height="3.0" rx="5" fill="#bc8cff"/>
-<text x="51.0" y="250" text-anchor="middle" font-size="11" fill="#8b949e">Q1</text>
-<rect class="b" style="animation-delay:0.10s" x="78" y="229.0" width="34" height="3.0" rx="5" fill="#bc8cff"/>
-<text x="95.0" y="250" text-anchor="middle" font-size="11" fill="#8b949e">Q2</text>
-<rect class="b" style="animation-delay:0.20s" x="122" y="229.0" width="34" height="3.0" rx="5" fill="#bc8cff"/>
-<text x="139.0" y="250" text-anchor="middle" font-size="11" fill="#8b949e">Q3</text>
-<rect class="b" style="animation-delay:0.30s" x="166" y="229.0" width="34" height="3.0" rx="5" fill="#bc8cff"/>
-<text x="183.0" y="250" text-anchor="middle" font-size="11" fill="#8b949e">Q4</text>
-<rect class="b" style="animation-delay:0.40s" x="210" y="229.0" width="34" height="3.0" rx="5" fill="#bc8cff"/>
-<text x="227.0" y="250" text-anchor="middle" font-size="11" fill="#8b949e">Q1</text>
-<rect class="b" style="animation-delay:0.50s" x="254" y="184.0" width="34" height="48.0" rx="5" fill="#bc8cff"/>
-<text class="f" style="animation-delay:1.40s" x="271.0" y="176.0" text-anchor="middle" font-size="12" font-weight="700" fill="#bc8cff">18%</text>
-<text x="271.0" y="250" text-anchor="middle" font-size="11" fill="#8b949e">Q2</text>
-<rect class="b" style="animation-delay:0.60s" x="298" y="146.7" width="34" height="85.3" rx="5" fill="#bc8cff"/>
-<text class="f" style="animation-delay:1.50s" x="315.0" y="138.7" text-anchor="middle" font-size="12" font-weight="700" fill="#bc8cff">32%</text>
-<text x="315.0" y="250" text-anchor="middle" font-size="11" fill="#8b949e">Q3</text>
-<rect class="b" style="animation-delay:0.70s" x="342" y="93.3" width="34" height="138.7" rx="5" fill="#f778ba"/>
-<text class="f" style="animation-delay:1.60s" x="359.0" y="85.3" text-anchor="middle" font-size="12" font-weight="700" fill="#f778ba">52%</text>
-<text x="359.0" y="250" text-anchor="middle" font-size="11" fill="#8b949e">Q4</text>
-<line x1="34" y1="260" x2="200" y2="260" stroke="#30363d"/>
-<text x="117.0" y="276" text-anchor="middle" font-size="11" fill="#8b949e">2025</text>
-<line x1="210" y1="260" x2="376" y2="260" stroke="#30363d"/>
-<text x="293.0" y="276" text-anchor="middle" font-size="11" fill="#8b949e">2026</text>
-<g class="f" style="animation-delay:0.30s"><text x="420" y="96" font-size="24" font-weight="700" fill="#3fb950">2.8k+</text><text x="420" y="116" font-size="11" fill="#8b949e">AI-assisted commits</text></g>
-<g class="f" style="animation-delay:0.45s"><text x="570" y="96" font-size="24" font-weight="700" fill="#3fb950">490+</text><text x="570" y="116" font-size="11" fill="#8b949e">Claude Code sessions</text></g>
-<g class="f" style="animation-delay:0.60s"><text x="720" y="96" font-size="24" font-weight="700" fill="#3fb950">430+</text><text x="720" y="116" font-size="11" fill="#8b949e">Codex threads</text></g>
-<g class="f" style="animation-delay:0.80s"><rect x="420.0" y="146" width="105.2" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="433.0" cy="159" r="4" fill="#f778ba"/><text x="442.0" y="163.5" font-size="12" fill="#e6edf3">Claude Code</text></g>
-<g class="f" style="animation-delay:0.88s"><rect x="533.2" y="146" width="69.2" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="546.2" cy="159" r="4" fill="#f778ba"/><text x="555.2" y="163.5" font-size="12" fill="#e6edf3">Claude</text></g>
-<g class="f" style="animation-delay:0.96s"><rect x="610.4" y="146" width="62.0" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="623.4" cy="159" r="4" fill="#3fb950"/><text x="632.4" y="163.5" font-size="12" fill="#e6edf3">Codex</text></g>
-<g class="f" style="animation-delay:1.04s"><rect x="680.4" y="146" width="76.4" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="693.4" cy="159" r="4" fill="#3fb950"/><text x="702.4" y="163.5" font-size="12" fill="#e6edf3">ChatGPT</text></g>
-<g class="f" style="animation-delay:1.12s"><rect x="420.0" y="180" width="126.8" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="433.0" cy="193" r="4" fill="#58a6ff"/><text x="442.0" y="197.5" font-size="12" fill="#e6edf3">GitHub Copilot</text></g>
-<g class="f" style="animation-delay:1.20s"><rect x="554.8" y="180" width="105.2" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="567.8" cy="193" r="4" fill="#58a6ff"/><text x="576.8" y="197.5" font-size="12" fill="#e6edf3">Copilot CLI</text></g>
-<g class="f" style="animation-delay:1.28s"><rect x="668.0" y="180" width="148.4" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="681.0" cy="193" r="4" fill="#58a6ff"/><text x="690.0" y="197.5" font-size="12" fill="#e6edf3">Microsoft Copilot</text></g>
-<g class="f" style="animation-delay:1.36s"><rect x="420.0" y="214" width="119.6" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="433.0" cy="227" r="4" fill="#bc8cff"/><text x="442.0" y="231.5" font-size="12" fill="#e6edf3">Google Gemini</text></g>
-<g class="f" style="animation-delay:1.44s"><rect x="547.6" y="214" width="69.2" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="560.6" cy="227" r="4" fill="#d29922"/><text x="569.6" y="231.5" font-size="12" fill="#e6edf3">Cursor</text></g>
-<g class="f" style="animation-delay:1.52s"><rect x="624.8" y="214" width="83.6" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="637.8" cy="227" r="4" fill="#d29922"/><text x="646.8" y="231.5" font-size="12" fill="#e6edf3">Windsurf</text></g>
-<g class="f" style="animation-delay:1.60s"><rect x="716.4" y="214" width="105.2" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="729.4" cy="227" r="4" fill="#bc8cff"/><text x="738.4" y="231.5" font-size="12" fill="#e6edf3">MCP servers</text></g>
-<g class="f" style="animation-delay:1.68s"><rect x="420.0" y="248" width="184.4" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="433.0" cy="261" r="4" fill="#bc8cff"/><text x="442.0" y="265.5" font-size="12" fill="#e6edf3">custom agents + skills</text></g>
-<text x="24" y="316" font-size="11" fill="#8b949e">aggregate counts; trailers only became a habit in 2026, so earlier AI use is under-counted</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="356" viewBox="0 0 860 356" role="img" aria-label="AI-first: 2.8k+ AI-assisted commits, by assistant: Claude 47%, GitHub Copilot 32%, Codex 21%; 490+ Claude Code sessions, 430+ Codex threads. Tools: Claude Code, Claude, Codex, ChatGPT, GitHub Copilot, Copilot CLI, Microsoft Copilot, Google Gemini, Cursor, Windsurf, MCP servers, custom agents + skills">
+<style>text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}.f{opacity:0;animation:fade .4s forwards}@keyframes fade{to{opacity:1}}</style>
+<rect x="1" y="1" width="858" height="354" rx="12" fill="#161b22" stroke="#30363d"/>
+<text x="24" y="34" font-size="14" font-weight="700" fill="#e6edf3">my AI crew</text>
+<text x="836" y="34" text-anchor="end" font-size="12" fill="#8b949e">who co-authors my commits</text>
+<circle cx="130" cy="150" r="70" fill="none" stroke="#0d1117" stroke-width="24"/>
+<circle cx="130" cy="150" r="70" fill="none" stroke="#f778ba" stroke-width="24" stroke-dasharray="0 439.8" stroke-dashoffset="-0.0" transform="rotate(-90 130 150)"><animate attributeName="stroke-dasharray" from="0 439.8" to="203.9 439.8" dur="0.44s" begin="0.20s" fill="freeze"/></circle>
+<circle cx="130" cy="150" r="70" fill="none" stroke="#58a6ff" stroke-width="24" stroke-dasharray="0 439.8" stroke-dashoffset="-206.9" transform="rotate(-90 130 150)"><animate attributeName="stroke-dasharray" from="0 439.8" to="138.7 439.8" dur="0.36s" begin="0.64s" fill="freeze"/></circle>
+<circle cx="130" cy="150" r="70" fill="none" stroke="#3fb950" stroke-width="24" stroke-dasharray="0 439.8" stroke-dashoffset="-348.6" transform="rotate(-90 130 150)"><animate attributeName="stroke-dasharray" from="0 439.8" to="88.2 439.8" dur="0.30s" begin="1.00s" fill="freeze"/></circle>
+<text x="130" y="148" text-anchor="middle" font-size="26" font-weight="700" fill="#e6edf3">2.8k+</text><text x="130" y="170" text-anchor="middle" font-size="11" fill="#8b949e">AI-assisted</text><text x="130" y="184" text-anchor="middle" font-size="11" fill="#8b949e">commits</text>
+<g class="f" style="animation-delay:0.40s"><rect x="260" y="96" width="14" height="14" rx="3" fill="#f778ba"/><text x="284" y="108" font-size="14" fill="#e6edf3">Claude</text><text x="450" y="108" text-anchor="end" font-size="14" font-weight="700" fill="#f778ba">47%</text></g>
+<g class="f" style="animation-delay:0.60s"><rect x="260" y="132" width="14" height="14" rx="3" fill="#58a6ff"/><text x="284" y="144" font-size="14" fill="#e6edf3">GitHub Copilot</text><text x="450" y="144" text-anchor="end" font-size="14" font-weight="700" fill="#58a6ff">32%</text></g>
+<g class="f" style="animation-delay:0.80s"><rect x="260" y="168" width="14" height="14" rx="3" fill="#3fb950"/><text x="284" y="180" font-size="14" fill="#e6edf3">Codex</text><text x="450" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#3fb950">21%</text></g>
+<g class="f" style="animation-delay:1.00s"><text x="520" y="140" font-size="28" font-weight="700" fill="#bc8cff">490+</text><text x="520" y="162" font-size="12" fill="#8b949e">Claude Code sessions</text></g>
+<g class="f" style="animation-delay:1.15s"><text x="690" y="140" font-size="28" font-weight="700" fill="#bc8cff">430+</text><text x="690" y="162" font-size="12" fill="#8b949e">Codex threads</text></g>
+<line x1="24" y1="248" x2="836" y2="248" stroke="#30363d"/>
+<g class="f" style="animation-delay:1.20s"><rect x="24.0" y="270" width="105.2" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="37.0" cy="283" r="4" fill="#f778ba"/><text x="46.0" y="287.5" font-size="12" fill="#e6edf3">Claude Code</text></g>
+<g class="f" style="animation-delay:1.26s"><rect x="137.2" y="270" width="69.2" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="150.2" cy="283" r="4" fill="#f778ba"/><text x="159.2" y="287.5" font-size="12" fill="#e6edf3">Claude</text></g>
+<g class="f" style="animation-delay:1.32s"><rect x="214.4" y="270" width="62.0" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="227.4" cy="283" r="4" fill="#3fb950"/><text x="236.4" y="287.5" font-size="12" fill="#e6edf3">Codex</text></g>
+<g class="f" style="animation-delay:1.38s"><rect x="284.4" y="270" width="76.4" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="297.4" cy="283" r="4" fill="#3fb950"/><text x="306.4" y="287.5" font-size="12" fill="#e6edf3">ChatGPT</text></g>
+<g class="f" style="animation-delay:1.44s"><rect x="368.8" y="270" width="126.8" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="381.8" cy="283" r="4" fill="#58a6ff"/><text x="390.8" y="287.5" font-size="12" fill="#e6edf3">GitHub Copilot</text></g>
+<g class="f" style="animation-delay:1.50s"><rect x="503.6" y="270" width="105.2" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="516.6" cy="283" r="4" fill="#58a6ff"/><text x="525.6" y="287.5" font-size="12" fill="#e6edf3">Copilot CLI</text></g>
+<g class="f" style="animation-delay:1.56s"><rect x="616.8" y="270" width="148.4" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="629.8" cy="283" r="4" fill="#58a6ff"/><text x="638.8" y="287.5" font-size="12" fill="#e6edf3">Microsoft Copilot</text></g>
+<g class="f" style="animation-delay:1.62s"><rect x="24.0" y="306" width="119.6" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="37.0" cy="319" r="4" fill="#bc8cff"/><text x="46.0" y="323.5" font-size="12" fill="#e6edf3">Google Gemini</text></g>
+<g class="f" style="animation-delay:1.68s"><rect x="151.6" y="306" width="69.2" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="164.6" cy="319" r="4" fill="#d29922"/><text x="173.6" y="323.5" font-size="12" fill="#e6edf3">Cursor</text></g>
+<g class="f" style="animation-delay:1.74s"><rect x="228.8" y="306" width="83.6" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="241.8" cy="319" r="4" fill="#d29922"/><text x="250.8" y="323.5" font-size="12" fill="#e6edf3">Windsurf</text></g>
+<g class="f" style="animation-delay:1.80s"><rect x="320.4" y="306" width="105.2" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="333.4" cy="319" r="4" fill="#bc8cff"/><text x="342.4" y="323.5" font-size="12" fill="#e6edf3">MCP servers</text></g>
+<g class="f" style="animation-delay:1.86s"><rect x="433.6" y="306" width="184.4" height="26" rx="13" fill="#0d1117" stroke="#30363d"/><circle cx="446.6" cy="319" r="4" fill="#bc8cff"/><text x="455.6" y="323.5" font-size="12" fill="#e6edf3">custom agents + skills</text></g>
 </svg>

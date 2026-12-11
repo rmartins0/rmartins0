@@ -42,10 +42,11 @@ HOURS = [0.9, 0.4, 0.2, 0.3, 0.5, 0.7, 0.3, 0.8, 2.8, 7.4, 10.2, 8.6, 7.8, 8.3,
          8.7, 8.6, 8.7, 6.9, 5.8, 4.3, 3.4, 2.5, 1.3, 0.7]  # % of commits per hour
 
 
-# AI usage, aggregate only. Share = commits carrying an AI co-author trailer.
-AI_SHARE = [("Q1", 0), ("Q2", 0), ("Q3", 0), ("Q4", 0), ("Q1", 0), ("Q2", 18), ("Q3", 32), ("Q4", 52)]
-AI_YEARS = [("2025", 0, 4), ("2026", 4, 8)]
-AI_STATS = [("2.8k+", "AI-assisted commits"), ("490+", "Claude Code sessions"), ("430+", "Codex threads")]
+# AI usage, aggregate only.
+AI_STATS = [("490+", "Claude Code sessions"), ("430+", "Codex threads")]
+# AI-co-authored commits by assistant (rounded counts; no overlap between them)
+AI_MIX = [("Claude", 1334, "pink"), ("GitHub Copilot", 914, "accent"), ("Codex", 588, "green")]
+AI_TOTAL = "2.8k+"
 AI_TOOLS = [("Claude Code", "pink"), ("Claude", "pink"), ("Codex", "green"), ("ChatGPT", "green"),
             ("GitHub Copilot", "accent"), ("Copilot CLI", "accent"), ("Microsoft Copilot", "accent"),
             ("Google Gemini", "purple"), ("Cursor", "yellow"), ("Windsurf", "yellow"),
@@ -53,46 +54,60 @@ AI_TOOLS = [("Claude Code", "pink"), ("Claude", "pink"), ("Codex", "green"), ("C
 
 
 def ai(t):
-    w, h = 860, 330
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="AI-first: share of commits with an AI co-author grew from 0% in 2025 to 52% in Q4 2026. Tools: '
-           + escape(", ".join(n for n, _ in AI_TOOLS)) + '">',
-           f'<style>text{{font-family:{FONT}}}'
-           '.b{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:grow .9s cubic-bezier(.2,.8,.2,1) forwards}'
-           '@keyframes grow{to{transform:scaleY(1)}}'
-           '.f{opacity:0;animation:fade .4s forwards}@keyframes fade{to{opacity:1}}</style>',
-           f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>',
-           f'<text x="24" y="30" font-size="14" font-weight="700" fill="{t["text"]}">AI-first, measured</text>',
-           f'<text x="24" y="50" font-size="12" fill="{t["muted"]}">share of my commits with an AI co-author, by quarter</text>']
-    left, base, bw, gap, top = 34, 232, 34, 10, 72
-    for i, (q, v) in enumerate(AI_SHARE):
-        x = left + i * (bw + gap)
-        bh = max(3, (base - top) * v / 60)
-        c = t["pink"] if i == len(AI_SHARE) - 1 else t["purple"]
-        out.append(f'<rect class="b" style="animation-delay:{0.1*i:.2f}s" x="{x}" y="{base-bh:.1f}" width="{bw}" height="{bh:.1f}" rx="5" fill="{c}"/>')
-        if v:
-            out.append(f'<text class="f" style="animation-delay:{0.9+0.1*i:.2f}s" x="{x+bw/2}" y="{base-bh-8:.1f}" text-anchor="middle" font-size="12" font-weight="700" fill="{c}">{v}%</text>')
-        out.append(f'<text x="{x+bw/2}" y="{base+18}" text-anchor="middle" font-size="11" fill="{t["muted"]}">{q}</text>')
-    for year, a, b in AI_YEARS:
-        x1, x2 = left + a * (bw + gap), left + (b - 1) * (bw + gap) + bw
-        out.append(f'<line x1="{x1}" y1="{base+28}" x2="{x2}" y2="{base+28}" stroke="{t["border"]}"/>')
-        out.append(f'<text x="{(x1+x2)/2}" y="{base+44}" text-anchor="middle" font-size="11" fill="{t["muted"]}">{year}</text>')
-    # right side: headline stats + tool chips
-    rx = 420
-    for i, (val, label) in enumerate(AI_STATS):
-        x = rx + i * 150
-        out.append(f'<g class="f" style="animation-delay:{0.3+0.15*i:.2f}s"><text x="{x}" y="96" font-size="24" font-weight="700" fill="{t["green"]}">{escape(val)}</text>'
-                   f'<text x="{x}" y="116" font-size="11" fill="{t["muted"]}">{escape(label)}</text></g>')
-    cx, cy = rx, 146
-    for i, (name, color) in enumerate(AI_TOOLS):
+    import math
+    w = 860
+    cxd, cyd, r, sw = 130, 150, 70, 24
+    circ = 2 * math.pi * r
+    total = sum(n for _, n, _ in AI_MIX)
+    # chip layout first, to size the card
+    chips, cx, cy = [], 24, 270
+    for name, color in AI_TOOLS:
         cwid = len(name) * 7.2 + 26
         if cx + cwid > w - 24:
-            cx, cy = rx, cy + 34
-        out.append(f'<g class="f" style="animation-delay:{0.8+0.08*i:.2f}s">'
+            cx, cy = 24, cy + 36
+        chips.append((cx, cy, cwid, name, color))
+        cx += cwid + 8
+    h = cy + 26 + 24
+    label = (f"AI-first: {AI_TOTAL} AI-assisted commits, by assistant: "
+             + ", ".join(f"{n} {round(100*v/total)}%" for n, v, _ in AI_MIX) + "; "
+             + ", ".join(f"{v} {l}" for v, l in AI_STATS) + ". Tools: " + ", ".join(n for n, _ in AI_TOOLS))
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}">',
+           f'<style>text{{font-family:{FONT}}}'
+           '.f{opacity:0;animation:fade .4s forwards}@keyframes fade{to{opacity:1}}</style>',
+           f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>',
+           f'<text x="24" y="34" font-size="14" font-weight="700" fill="{t["text"]}">my AI crew</text>',
+           f'<text x="{w-24}" y="34" text-anchor="end" font-size="12" fill="{t["muted"]}">who co-authors my commits</text>',
+           f'<circle cx="{cxd}" cy="{cyd}" r="{r}" fill="none" stroke="{t["bg"]}" stroke-width="{sw}"/>']
+    start, begin = 0.0, 0.2
+    for i, (name, n, color) in enumerate(AI_MIX):
+        seg = circ * n / total
+        gapw = 3
+        dur = 0.5 * n / total + 0.2
+        out.append(f'<circle cx="{cxd}" cy="{cyd}" r="{r}" fill="none" stroke="{t[color]}" stroke-width="{sw}" '
+                   f'stroke-dasharray="0 {circ:.1f}" stroke-dashoffset="{-start:.1f}" transform="rotate(-90 {cxd} {cyd})">'
+                   f'<animate attributeName="stroke-dasharray" from="0 {circ:.1f}" to="{seg-gapw:.1f} {circ:.1f}" dur="{dur:.2f}s" begin="{begin:.2f}s" fill="freeze"/></circle>')
+        start += seg
+        begin += dur
+    out.append(f'<text x="{cxd}" y="{cyd-2}" text-anchor="middle" font-size="26" font-weight="700" fill="{t["text"]}">{AI_TOTAL}</text>'
+               f'<text x="{cxd}" y="{cyd+20}" text-anchor="middle" font-size="11" fill="{t["muted"]}">AI-assisted</text>'
+               f'<text x="{cxd}" y="{cyd+34}" text-anchor="middle" font-size="11" fill="{t["muted"]}">commits</text>')
+    lx, ly = 260, 108
+    for i, (name, n, color) in enumerate(AI_MIX):
+        y = ly + i * 36
+        out.append(f'<g class="f" style="animation-delay:{0.4+0.2*i:.2f}s">'
+                   f'<rect x="{lx}" y="{y-12}" width="14" height="14" rx="3" fill="{t[color]}"/>'
+                   f'<text x="{lx+24}" y="{y}" font-size="14" fill="{t["text"]}">{escape(name)}</text>'
+                   f'<text x="{lx+190}" y="{y}" text-anchor="end" font-size="14" font-weight="700" fill="{t[color]}">{round(100*n/total)}%</text></g>')
+    for i, (val, lab) in enumerate(AI_STATS):
+        x = 520 + i * 170
+        out.append(f'<g class="f" style="animation-delay:{1.0+0.15*i:.2f}s"><text x="{x}" y="140" font-size="28" font-weight="700" fill="{t["purple"]}">{escape(val)}</text>'
+                   f'<text x="{x}" y="162" font-size="12" fill="{t["muted"]}">{escape(lab)}</text></g>')
+    out.append(f'<line x1="24" y1="248" x2="{w-24}" y2="248" stroke="{t["border"]}"/>')
+    for i, (cx, cy, cwid, name, color) in enumerate(chips):
+        out.append(f'<g class="f" style="animation-delay:{1.2+0.06*i:.2f}s">'
                    f'<rect x="{cx:.1f}" y="{cy}" width="{cwid:.1f}" height="26" rx="13" fill="{t["bg"]}" stroke="{t["border"]}"/>'
                    f'<circle cx="{cx+13:.1f}" cy="{cy+13}" r="4" fill="{t[color]}"/>'
                    f'<text x="{cx+22:.1f}" y="{cy+17.5}" font-size="12" fill="{t["text"]}">{escape(name)}</text></g>')
-        cx += cwid + 8
-    out.append(f'<text x="24" y="{h-14}" font-size="11" fill="{t["muted"]}">aggregate counts; trailers only became a habit in 2026, so earlier AI use is under-counted</text>')
     out.append("</svg>")
     return "\n".join(out)
 

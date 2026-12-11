@@ -20,21 +20,21 @@ THEMES = {
                   yellow="#9a6700", purple="#8250df"),
 }
 
-# Rows of stat cards. Day-job numbers are rounded aggregate counts only
-# (no repo, project or customer detail); open-source numbers are public.
+# Stat cards, one combined grid (rows of five). Rounded aggregate counts only.
 STATS = [
-    ("day job · private repos · since 2025", [
+    ("", [
         ("16k+", "commits", "green"),
         ("3.9k+", "PRs merged", "accent"),
         ("5k+", "PRs reviewed", "purple"),
         ("860+", "tickets filed", "yellow"),
         ("440+", "tickets closed", "pink"),
     ]),
-    ("open source · public", [
-        ("13", "upstream issues closed", "green"),
-        ("11", "open-source projects", "accent"),
-        ("2", "minimal repros", "purple"),
-        ("2", "upstream PRs open", "pink"),
+    ("", [
+        ("15+", "languages", "pink"),
+        ("2.8k+", "AI-assisted commits", "purple"),
+        ("13", "OSS issues closed", "green"),
+        ("11", "OSS projects", "accent"),
+        ("2", "upstream PRs open", "yellow"),
     ]),
 ]
 
@@ -172,10 +172,10 @@ def hero(t):
 
 
 def stats(t):
-    gap, ch, head, w = 12, 104, 26, 850
-    rowh = head + ch + 16
+    gap, ch, w = 12, 104, 850
+    rowh = ch + 14
     h = rowh * len(STATS)
-    label = "; ".join(title + ": " + ", ".join(f"{v} {l}" for v, l, _ in cards) for title, cards in STATS)
+    label = ", ".join(f"{v} {l}" for _, cards in STATS for v, l, _ in cards)
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="'
            + escape(label) + '">',
            f'<style>text{{font-family:{FONT}}}'
@@ -183,8 +183,7 @@ def stats(t):
            '@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}</style>']
     for r, (title, cards) in enumerate(STATS):
         y0 = r * rowh
-        out.append(f'<text x="2" y="{y0+16}" font-size="12" fill="{t["muted"]}">{escape(title)}</text>')
-        y = y0 + head
+        y = y0 + 1
         n = len(cards)
         cw_ = (w - 2 - (n - 1) * gap) / n
         for i, (val, label, color) in enumerate(cards):

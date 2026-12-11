@@ -99,9 +99,10 @@ def ai(t):
 
 HERO = [
     ("cmd", "whoami"),
-    ("out", [("Renan Martins", "text"), (" · ", "muted"), ("AI-first polyglot engineer", "pink")]),
+    ("out", [("Renan Martins", "text"), (" · ", "muted"), ("Senior Software Engineer", "pink"), (" · ", "muted"),
+             ("Tech Lead", "accent"), (" · ", "muted"), ("Architect", "purple"), (" · ", "muted"), ("AI Orchestrator", "green")]),
     ("cmd", "cat now.txt"),
-    ("out", [("full-stack, any language: if it compiles (or interprets), I ship it", "text")]),
+    ("out", [("AI-first polyglot, full stack: if it compiles (or interprets), I ship it", "text")]),
     ("cmd", 'claude "why is this test flaky?"'),
     ("spin", "thinking"),
     ("out", [("✓ ", "green"), ("reproduced it: fails 1 run in 40", "text")]),
@@ -120,7 +121,7 @@ def hero(t):
     cw = fs * 0.6
     w = 860
     h = 60 + lh * (sum(1 for k, _ in HERO if k != "spin") + 1) + 14
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Terminal: Renan Martins, AI-first polyglot engineer">',
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Terminal: Renan Martins, Senior Software Engineer, Tech Lead, Architect, AI Orchestrator">',
            f'<style>text{{font-family:{FONT};font-size:{fs}px}}'
            '@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}.cur{animation:blink 1s step-end infinite}</style>',
            f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>',

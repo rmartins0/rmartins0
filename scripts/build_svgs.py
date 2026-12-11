@@ -27,6 +27,7 @@ STATS = [
         ("16k+", "commits", "green"),
         ("3.9k+", "PRs merged", "accent"),
         ("5k+", "PRs reviewed", "purple"),
+        ("860+", "tickets filed", "yellow"),
         ("440+", "tickets closed", "pink"),
     ]),
     ("open source · public", [
@@ -96,18 +97,30 @@ def ai(t):
     return "\n".join(out)
 
 
+HERO = [
+    ("cmd", "whoami"),
+    ("out", [("Renan Martins", "text"), (" · ", "muted"), ("AI-first polyglot engineer", "pink")]),
+    ("cmd", "cat now.txt"),
+    ("out", [("full-stack, any language: if it compiles (or interprets), I ship it", "text")]),
+    ("cmd", 'claude "why is this test flaky?"'),
+    ("spin", "thinking"),
+    ("out", [("✓ ", "green"), ("reproduced it: fails 1 run in 40", "text")]),
+    ("out", [("✓ ", "green"), ("root cause: cleanup races the next test", "text")]),
+    ("out", [("✓ ", "green"), ("fix + regression test, PR opened, CI green", "text")]),
+    ("cmd", "uptime"),
+    ("out", [("up since 2025", "text"), (" · ", "muted"), ("16k+ commits", "green"), (" · ", "muted"),
+             ("15+ languages", "accent"), (" · ", "muted"), ("weekends mostly offline", "yellow")]),
+    ("cmd", "sudo make me a sandwich"),
+    ("out", [("rmartins0 is not in the sudoers file. This incident will be reported.", "yellow")]),
+]
+
+
 def hero(t):
-    w, h, fs = 860, 280, 15
+    fs, lh = 15, 25
     cw = fs * 0.6
-    lines = [
-        ("$ ", "whoami", "accent"),
-        ("", "Renan Martins · software engineer", "text"),
-        ("$ ", "cat now.txt", "accent"),
-        ("", "AI-first polyglot engineer: if it compiles (or interprets), I ship it", "text"),
-        ("$ ", "gh search issues --author=@me --state=closed | wc -l", "accent"),
-        ("", "13   # upstream bugs reported, all closed", "green"),
-    ]
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Terminal: Renan Martins, software engineer">',
+    w = 860
+    h = 60 + lh * (sum(1 for k, _ in HERO if k != "spin") + 1) + 14
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Terminal: Renan Martins, AI-first polyglot engineer">',
            f'<style>text{{font-family:{FONT};font-size:{fs}px}}'
            '@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}.cur{animation:blink 1s step-end infinite}</style>',
            f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>',
@@ -115,24 +128,41 @@ def hero(t):
            f'<line x1="1" y1="36" x2="{w-1}" y2="36" stroke="{t["border"]}"/>',
            '<circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>',
            f'<text x="{w/2}" y="23" text-anchor="middle" fill="{t["muted"]}" font-size="12">~/rmartins0 — zsh</text>']
-    t0, y = 0.4, 68
-    for i, (prompt, body, color) in enumerate(lines):
-        full = prompt + body
-        typed = color == "accent"  # commands get typed, output appears at once
-        n = len(full)
-        dur = n * 0.045 if typed else 0.01
-        steps = range(n + 1) if typed else [n]
-        vals = ";".join(["0"] + [f"{k * cw + (cw if k == n else 0):.1f}" for k in steps])
-        out.append(f'<clipPath id="c{i}"><rect x="24" y="{y-fs}" height="{fs+6}" width="0">'
-                   f'<animate attributeName="width" values="{vals}" dur="{max(dur,0.01):.2f}s" begin="{t0:.2f}s" fill="freeze" calcMode="discrete"/></rect></clipPath>')
-        spans = (f'<tspan fill="{t["green"]}">{escape(prompt)}</tspan>' if prompt else "") + \
-                f'<tspan fill="{t[color]}">{escape(body)}</tspan>'
-        out.append(f'<text x="24" y="{y}" clip-path="url(#c{i})" xml:space="preserve">{spans}</text>')
-        t0 += dur + (0.35 if typed else 0.5)
-        y += 28 if not typed or i == 0 else 26
-        if not typed:
-            y += 6
-    out.append(f'<g opacity="0"><animate attributeName="opacity" to="1" begin="{t0:.2f}s" dur="0.01s" fill="freeze"/>'
+    t0, y = 0.4, 64
+
+    def show(at):
+        return f'<animate attributeName="opacity" values="0;1" dur="0.01s" begin="{at:.2f}s" fill="freeze"/>'
+
+    for i, (kind, body) in enumerate(HERO):
+        if kind == "cmd":
+            text = "$ " + body
+            n = len(text)
+            vals = ";".join(["0"] + [f"{k * cw + (cw if k == n else 0):.1f}" for k in range(2, n + 1)])
+            dur = (n - 2) * 0.05
+            out.append(f'<clipPath id="c{i}"><rect x="24" y="{y-fs}" height="{fs+6}" width="0">'
+                       f'<animate attributeName="width" values="{vals}" dur="{dur:.2f}s" begin="{t0:.2f}s" fill="freeze" calcMode="discrete"/></rect></clipPath>')
+            out.append(f'<text x="24" y="{y}" clip-path="url(#c{i})" xml:space="preserve">'
+                       f'<tspan fill="{t["green"]}">$ </tspan><tspan fill="{t["accent"]}">{escape(body)}</tspan></text>')
+            t0 += dur + 0.3
+            y += lh
+        elif kind == "spin":
+            # ASCII spinner shown for ~1.6s on the line where the first result will appear
+            frames, step, turns = "|/-\\", 0.1, 4
+            total = len(frames) * step * turns
+            for f_i, ch in enumerate(frames):
+                vals = ";".join("1" if k == f_i else "0" for k in range(len(frames)))
+                out.append(f'<text x="24" y="{y}" fill="{t["purple"]}" opacity="0">{escape(ch)} <tspan fill="{t["muted"]}">{escape(body)}…</tspan>'
+                           f'<animate attributeName="opacity" values="{vals};0" keyTimes="0;' + ";".join(f"{(k+1)/len(frames):.2f}" for k in range(len(frames) - 1)) + ';1" calcMode="discrete" dur="{len(frames)*step:.2f}s" begin="{t0:.2f}s" repeatCount="{turns}"/></text>')
+            t0 += total
+        else:
+            spans = "".join(f'<tspan fill="{t[c]}">{escape(x)}</tspan>' for x, c in body)
+            out.append(f'<text x="24" y="{y}" opacity="0" xml:space="preserve">{spans}{show(t0)}</text>')
+            t0 += 0.35
+            y += lh
+            nxt = HERO[i + 1][0] if i + 1 < len(HERO) else None
+            if nxt == "cmd" or nxt is None:
+                t0 += 0.5
+    out.append(f'<g opacity="0">{show(t0)}'
                f'<text x="24" y="{y}" fill="{t["green"]}">$ </text>'
                f'<rect class="cur" x="{24+2*cw:.1f}" y="{y-fs+2}" width="{cw:.1f}" height="{fs+2}" fill="{t["text"]}"/></g>')
     out.append("</svg>")
@@ -140,9 +170,7 @@ def hero(t):
 
 
 def stats(t):
-    n = len(STATS[0][1])
-    gap, cw_, ch, head = 12, 203, 104, 26
-    w = n * cw_ + (n - 1) * gap + 2
+    gap, ch, head, w = 12, 104, 26, 850
     rowh = head + ch + 16
     h = rowh * len(STATS)
     label = "; ".join(title + ": " + ", ".join(f"{v} {l}" for v, l, _ in cards) for title, cards in STATS)
@@ -155,9 +183,11 @@ def stats(t):
         y0 = r * rowh
         out.append(f'<text x="2" y="{y0+16}" font-size="12" fill="{t["muted"]}">{escape(title)}</text>')
         y = y0 + head
+        n = len(cards)
+        cw_ = (w - 2 - (n - 1) * gap) / n
         for i, (val, label, color) in enumerate(cards):
             x = 1 + i * (cw_ + gap)
-            out.append(f'<g class="c" style="animation-delay:{0.15*(i + r*n):.2f}s">'
+            out.append(f'<g class="c" style="animation-delay:{0.15*i + 0.6*r:.2f}s">'
                        f'<rect x="{x}" y="{y}" width="{cw_}" height="{ch}" rx="10" fill="{t["card"]}" stroke="{t["border"]}"/>'
                        f'<rect x="{x}" y="{y}" width="{cw_}" height="4" rx="2" fill="{t[color]}"/>'
                        f'<text x="{x+cw_/2}" y="{y+57}" text-anchor="middle" font-size="30" font-weight="700" fill="{t[color]}">{escape(val)}</text>'

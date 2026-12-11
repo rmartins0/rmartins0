@@ -110,7 +110,8 @@ HERO = [
     ("out", [("✓ ", "green"), ("fix + regression test, PR opened, CI green", "text")]),
     ("cmd", "uptime"),
     ("out", [("up since 2025", "text"), (" · ", "muted"), ("16k+ commits", "green"), (" · ", "muted"),
-             ("15+ languages", "accent"), (" · ", "muted"), ("weekends mostly offline", "yellow")]),
+             ("3.9k+ PRs merged", "accent"), (" · ", "muted"), ("860+ tickets", "yellow"), (" · ", "muted"),
+             ("15+ languages", "pink")]),
     ("cmd", "sudo make me a sandwich"),
     ("out", [("rmartins0 is not in the sudoers file. This incident will be reported.", "yellow")]),
 ]

@@ -41,6 +41,61 @@ HOURS = [0.9, 0.4, 0.2, 0.3, 0.5, 0.7, 0.3, 0.8, 2.8, 7.4, 10.2, 8.6, 7.8, 8.3,
          8.7, 8.6, 8.7, 6.9, 5.8, 4.3, 3.4, 2.5, 1.3, 0.7]  # % of commits per hour
 
 
+# AI usage, aggregate only. Share = commits carrying an AI co-author trailer.
+AI_SHARE = [("Q1", 0), ("Q2", 0), ("Q3", 0), ("Q4", 0), ("Q1", 0), ("Q2", 18), ("Q3", 32), ("Q4", 52)]
+AI_YEARS = [("2025", 0, 4), ("2026", 4, 8)]
+AI_STATS = [("2.8k+", "AI-assisted commits"), ("490+", "Claude Code sessions"), ("430+", "Codex threads")]
+AI_TOOLS = [("Claude Code", "pink"), ("Claude", "pink"), ("Codex", "green"), ("ChatGPT", "green"),
+            ("GitHub Copilot", "accent"), ("Copilot CLI", "accent"), ("Microsoft Copilot", "accent"),
+            ("Google Gemini", "purple"), ("Cursor", "yellow"), ("Windsurf", "yellow"),
+            ("MCP servers", "purple"), ("custom agents + skills", "purple")]
+
+
+def ai(t):
+    w, h = 860, 330
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="AI-first: share of commits with an AI co-author grew from 0% in 2025 to 52% in Q4 2026. Tools: '
+           + escape(", ".join(n for n, _ in AI_TOOLS)) + '">',
+           f'<style>text{{font-family:{FONT}}}'
+           '.b{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:grow .9s cubic-bezier(.2,.8,.2,1) forwards}'
+           '@keyframes grow{to{transform:scaleY(1)}}'
+           '.f{opacity:0;animation:fade .4s forwards}@keyframes fade{to{opacity:1}}</style>',
+           f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>',
+           f'<text x="24" y="30" font-size="14" font-weight="700" fill="{t["text"]}">AI-first, measured</text>',
+           f'<text x="24" y="50" font-size="12" fill="{t["muted"]}">share of my commits with an AI co-author, by quarter</text>']
+    left, base, bw, gap, top = 34, 232, 34, 10, 72
+    for i, (q, v) in enumerate(AI_SHARE):
+        x = left + i * (bw + gap)
+        bh = max(3, (base - top) * v / 60)
+        c = t["pink"] if i == len(AI_SHARE) - 1 else t["purple"]
+        out.append(f'<rect class="b" style="animation-delay:{0.1*i:.2f}s" x="{x}" y="{base-bh:.1f}" width="{bw}" height="{bh:.1f}" rx="5" fill="{c}"/>')
+        if v:
+            out.append(f'<text class="f" style="animation-delay:{0.9+0.1*i:.2f}s" x="{x+bw/2}" y="{base-bh-8:.1f}" text-anchor="middle" font-size="12" font-weight="700" fill="{c}">{v}%</text>')
+        out.append(f'<text x="{x+bw/2}" y="{base+18}" text-anchor="middle" font-size="11" fill="{t["muted"]}">{q}</text>')
+    for year, a, b in AI_YEARS:
+        x1, x2 = left + a * (bw + gap), left + (b - 1) * (bw + gap) + bw
+        out.append(f'<line x1="{x1}" y1="{base+28}" x2="{x2}" y2="{base+28}" stroke="{t["border"]}"/>')
+        out.append(f'<text x="{(x1+x2)/2}" y="{base+44}" text-anchor="middle" font-size="11" fill="{t["muted"]}">{year}</text>')
+    # right side: headline stats + tool chips
+    rx = 420
+    for i, (val, label) in enumerate(AI_STATS):
+        x = rx + i * 150
+        out.append(f'<g class="f" style="animation-delay:{0.3+0.15*i:.2f}s"><text x="{x}" y="96" font-size="24" font-weight="700" fill="{t["green"]}">{escape(val)}</text>'
+                   f'<text x="{x}" y="116" font-size="11" fill="{t["muted"]}">{escape(label)}</text></g>')
+    cx, cy = rx, 146
+    for i, (name, color) in enumerate(AI_TOOLS):
+        cwid = len(name) * 7.2 + 26
+        if cx + cwid > w - 24:
+            cx, cy = rx, cy + 34
+        out.append(f'<g class="f" style="animation-delay:{0.8+0.08*i:.2f}s">'
+                   f'<rect x="{cx:.1f}" y="{cy}" width="{cwid:.1f}" height="26" rx="13" fill="{t["bg"]}" stroke="{t["border"]}"/>'
+                   f'<circle cx="{cx+13:.1f}" cy="{cy+13}" r="4" fill="{t[color]}"/>'
+                   f'<text x="{cx+22:.1f}" y="{cy+17.5}" font-size="12" fill="{t["text"]}">{escape(name)}</text></g>')
+        cx += cwid + 8
+    out.append(f'<text x="24" y="{h-14}" font-size="11" fill="{t["muted"]}">aggregate counts; trailers only became a habit in 2026, so earlier AI use is under-counted</text>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
 def hero(t):
     w, h, fs = 860, 280, 15
     cw = fs * 0.6
@@ -48,7 +103,7 @@ def hero(t):
         ("$ ", "whoami", "accent"),
         ("", "Renan Martins · software engineer", "text"),
         ("$ ", "cat now.txt", "accent"),
-        ("", "full-stack TypeScript, some Go, and a lot of cloud plumbing", "text"),
+        ("", "AI-first full-stack engineer: TypeScript, Go, cloud, and a few agents", "text"),
         ("$ ", "gh search issues --author=@me --state=closed | wc -l", "accent"),
         ("", "13   # upstream bugs reported, all closed", "green"),
     ]
@@ -141,7 +196,7 @@ def clock(t):
     return "\n".join(out)
 
 
-for name, fn in [("hero", hero), ("stats", stats), ("clock", clock)]:
+for name, fn in [("hero", hero), ("stats", stats), ("ai", ai), ("clock", clock)]:
     for theme, colors in THEMES.items():
         (OUT / f"{name}-{theme}.svg").write_text(fn(colors), encoding="utf-8")
 print("wrote", sorted(p.name for p in OUT.glob("*.svg")))

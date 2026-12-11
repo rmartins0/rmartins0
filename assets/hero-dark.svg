@@ -11,8 +11,8 @@
 <text x="24" y="96" clip-path="url(#c1)" xml:space="preserve"><tspan fill="#e6edf3">Renan Martins · software engineer</tspan></text>
 <clipPath id="c2"><rect x="24" y="115" height="21" width="0"><animate attributeName="width" values="0;0.0;9.0;18.0;27.0;36.0;45.0;54.0;63.0;72.0;81.0;90.0;99.0;108.0;126.0" dur="0.58s" begin="1.62s" fill="freeze" calcMode="discrete"/></rect></clipPath>
 <text x="24" y="130" clip-path="url(#c2)" xml:space="preserve"><tspan fill="#3fb950">$ </tspan><tspan fill="#58a6ff">cat now.txt</tspan></text>
-<clipPath id="c3"><rect x="24" y="141" height="21" width="0"><animate attributeName="width" values="0;540.0" dur="0.01s" begin="2.55s" fill="freeze" calcMode="discrete"/></rect></clipPath>
-<text x="24" y="156" clip-path="url(#c3)" xml:space="preserve"><tspan fill="#e6edf3">full-stack TypeScript, some Go, and a lot of cloud plumbing</tspan></text>
+<clipPath id="c3"><rect x="24" y="141" height="21" width="0"><animate attributeName="width" values="0;630.0" dur="0.01s" begin="2.55s" fill="freeze" calcMode="discrete"/></rect></clipPath>
+<text x="24" y="156" clip-path="url(#c3)" xml:space="preserve"><tspan fill="#e6edf3">AI-first full-stack engineer: TypeScript, Go, cloud, and a few agents</tspan></text>
 <clipPath id="c4"><rect x="24" y="175" height="21" width="0"><animate attributeName="width" values="0;0.0;9.0;18.0;27.0;36.0;45.0;54.0;63.0;72.0;81.0;90.0;99.0;108.0;117.0;126.0;135.0;144.0;153.0;162.0;171.0;180.0;189.0;198.0;207.0;216.0;225.0;234.0;243.0;252.0;261.0;270.0;279.0;288.0;297.0;306.0;315.0;324.0;333.0;342.0;351.0;360.0;369.0;378.0;387.0;396.0;405.0;414.0;423.0;432.0;441.0;450.0;459.0;468.0;477.0;495.0" dur="2.43s" begin="3.06s" fill="freeze" calcMode="discrete"/></rect></clipPath>
 <text x="24" y="190" clip-path="url(#c4)" xml:space="preserve"><tspan fill="#3fb950">$ </tspan><tspan fill="#58a6ff">gh search issues --author=@me --state=closed | wc -l</tspan></text>
 <clipPath id="c5"><rect x="24" y="201" height="21" width="0"><animate attributeName="width" values="0;378.0" dur="0.01s" begin="5.84s" fill="freeze" calcMode="discrete"/></rect></clipPath>

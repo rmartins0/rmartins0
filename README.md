@@ -3,7 +3,7 @@
   <img alt="Terminal: whoami → Renan Martins, Senior Software Engineer, Tech Lead, Architect, AI Orchestrator" src="assets/hero-light.svg?v=10" width="100%">
 </picture>
 
-**Senior Software Engineer · Tech Lead · Architect · AI Orchestrator.** Building software professionally since 2015, after a B.S. in Electrical Engineering from UCLA. I design systems, lead the work through to production, and run a crew of AI agents to get there faster, while still owning every line they write. TypeScript and React are home base, but I go wherever the problem is: my recent commits alone touch 15+ languages, from Go, Python, C# and Java to PHP, SQL, shell and PowerShell scripts, HTML and CSS, plus containers and cloud infrastructure. Most of my work happens in private repositories, so the public side of me is mostly what I give back upstream.
+**Senior Software Engineer · Tech Lead · Architect · AI Orchestrator.** Building software professionally since 2015, after a B.S. in Electrical Engineering from UCLA. I design systems, lead the work through to production, and run a crew of AI agents to get there faster, while still owning every line they write. TypeScript and React are home base, but I go wherever the problem is: my recent commits alone touch 15+ languages, from Go, Python, C# and Java to PHP, SQL, shell and PowerShell scripts, HTML and CSS, plus containers and cloud infrastructure.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=10">

@@ -7,7 +7,7 @@ I'm a software engineer working across the stack: TypeScript APIs and React fron
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="13 upstream issues closed, 11 open-source projects, 2 minimal repros, 2 upstream PRs open" src="assets/stats-light.svg" width="100%">
+  <img alt="Day job since 2025: 16k+ commits, 3.9k+ PRs merged, 5k+ PRs reviewed, 440+ tickets closed. Open source: 13 upstream issues closed across 11 projects, 2 minimal repros, 2 upstream PRs open" src="assets/stats-light.svg" width="100%">
 </picture>
 
 ## What I like doing

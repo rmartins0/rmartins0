@@ -1,8 +1,8 @@
 """Generate the animated SVG cards for the profile README.
 
 Run: python3 scripts/build_svgs.py  (writes into assets/)
-Only public or anonymised data goes in here: STATS come from public GitHub
-activity, HOURS is a relative (percent) commit-time profile with no totals.
+Only public or aggregate data goes in here: STATS are public GitHub activity
+plus rounded day-job totals, HOURS is a relative (percent) commit-time profile with no totals.
 """
 
 from pathlib import Path
@@ -20,12 +20,21 @@ THEMES = {
                   yellow="#9a6700", purple="#8250df"),
 }
 
-# Public GitHub activity only (issues/PRs/repos on public repositories).
+# Rows of stat cards. Day-job numbers are rounded aggregate counts only
+# (no repo, project or customer detail); open-source numbers are public.
 STATS = [
-    ("13", "upstream issues closed", "green"),
-    ("11", "open-source projects", "accent"),
-    ("2", "minimal repros", "purple"),
-    ("2", "upstream PRs open", "pink"),
+    ("day job · private repos · since 2025", [
+        ("16k+", "commits", "green"),
+        ("3.9k+", "PRs merged", "accent"),
+        ("5k+", "PRs reviewed", "purple"),
+        ("440+", "tickets closed", "pink"),
+    ]),
+    ("open source · public", [
+        ("13", "upstream issues closed", "green"),
+        ("11", "open-source projects", "accent"),
+        ("2", "minimal repros", "purple"),
+        ("2", "upstream PRs open", "pink"),
+    ]),
 ]
 
 HOURS = [0.9, 0.4, 0.2, 0.3, 0.5, 0.7, 0.3, 0.8, 2.8, 7.4, 10.2, 8.6, 7.8, 8.3,
@@ -76,21 +85,28 @@ def hero(t):
 
 
 def stats(t):
-    n = len(STATS)
-    gap, cw_, ch = 12, 203, 104
+    n = len(STATS[0][1])
+    gap, cw_, ch, head = 12, 203, 104, 26
     w = n * cw_ + (n - 1) * gap + 2
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{ch+2}" viewBox="0 0 {w} {ch+2}" role="img" aria-label="'
-           + escape(", ".join(f"{v} {l}" for v, l, _ in STATS)) + '">',
+    rowh = head + ch + 16
+    h = rowh * len(STATS)
+    label = "; ".join(title + ": " + ", ".join(f"{v} {l}" for v, l, _ in cards) for title, cards in STATS)
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="'
+           + escape(label) + '">',
            f'<style>text{{font-family:{FONT}}}'
            '.c{opacity:0;animation:up .6s cubic-bezier(.2,.8,.2,1) forwards}'
            '@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}</style>']
-    for i, (val, label, color) in enumerate(STATS):
-        x = 1 + i * (cw_ + gap)
-        out.append(f'<g class="c" style="animation-delay:{0.15*i:.2f}s">'
-                   f'<rect x="{x}" y="1" width="{cw_}" height="{ch}" rx="10" fill="{t["card"]}" stroke="{t["border"]}"/>'
-                   f'<rect x="{x}" y="1" width="{cw_}" height="4" rx="2" fill="{t[color]}"/>'
-                   f'<text x="{x+cw_/2}" y="58" text-anchor="middle" font-size="30" font-weight="700" fill="{t[color]}">{escape(val)}</text>'
-                   f'<text x="{x+cw_/2}" y="84" text-anchor="middle" font-size="13" fill="{t["muted"]}">{escape(label)}</text></g>')
+    for r, (title, cards) in enumerate(STATS):
+        y0 = r * rowh
+        out.append(f'<text x="2" y="{y0+16}" font-size="12" fill="{t["muted"]}">{escape(title)}</text>')
+        y = y0 + head
+        for i, (val, label, color) in enumerate(cards):
+            x = 1 + i * (cw_ + gap)
+            out.append(f'<g class="c" style="animation-delay:{0.15*(i + r*n):.2f}s">'
+                       f'<rect x="{x}" y="{y}" width="{cw_}" height="{ch}" rx="10" fill="{t["card"]}" stroke="{t["border"]}"/>'
+                       f'<rect x="{x}" y="{y}" width="{cw_}" height="4" rx="2" fill="{t[color]}"/>'
+                       f'<text x="{x+cw_/2}" y="{y+57}" text-anchor="middle" font-size="30" font-weight="700" fill="{t[color]}">{escape(val)}</text>'
+                       f'<text x="{x+cw_/2}" y="{y+83}" text-anchor="middle" font-size="13" fill="{t["muted"]}">{escape(label)}</text></g>')
     out.append("</svg>")
     return "\n".join(out)
 
